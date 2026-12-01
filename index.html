@@ -99,52 +99,33 @@
   </ul>
 </nav>
 
+<header class="uul-advent-hero">
+  <img
+    class="uul-advent-hero__image"
+    src="/images/haapsalu-linnus-advent.webp"
+    alt="Haapsalu linnus advendiajal"
+    width="1920"
+    height="1080"
+    fetchpriority="high"
+  />
 
-<header class="uul-video-hero">
-  <video class="uul-video-hero__video" autoplay muted loop playsinline>
-    <source src="/images/uuslill-video.mp4" type="video/mp4">
-  </video>
+  <div class="advent-snow" aria-hidden="true"></div>
 
-  <div class="uul-video-hero__overlay"></div>
-
-  <div class="uul-video-hero__content">
+  <div class="uul-advent-hero__content">
     <h1>Haapsalu Lillepood UUS LILL</h1>
-<p class="handwritten-text">Lilled räägivad rohkem kui sõnad.</p>
+    <p class="handwritten-text">
+      Lilled räägivad rohkem kui sõnad.
+    </p>
   </div>
 </header>
 
 
 
 
-      <section class="seo-section">
-        <div class="seo-container">
-      
-      <div class="seo-box">
-        <h2>Haapsalu lillepood</h2>
-        <p>
-          Uus Lill on Haapsalu lillepood, kus valmivad professionaalsed lillekimbud,
-          matusepärjad ja leinakimbud. Toome lilled kohale Haapsalus ja üle Läänemaa.
-        </p>
-      </div>
 
-      <div class="seo-box">
-        <h2>Floristjakobson</h2>
-        <p>
-          Kvaliteedi tagab florist Anu Jakobson. See tähendab Haapsalu kliendile kõrge tasemega teenindust.Saad otse suhelda floristiga
-        </p>
-      </div>
 
-      <div class="seo-box">
-        <h2>Leinaseaded</h2>
-     
-       <p>
-  Lillepood Uus Lill on spetsialiseerunud matusepärgade ja leinakimpude valmistamisele. Korralikult tehtud leinaseade nõuab kogemust, head materjalitunnetust ja floristlikku taset.
-</p>
 
-      </div>
 
-    </div>
-</section>
 
 
     <section class="review-slider-section">
@@ -320,6 +301,38 @@ Suured tänud."
    
 
 
+      <section class="seo-section">
+        <div class="seo-container">
+      
+      <div class="seo-box">
+        <h2>Haapsalu lillepood</h2>
+        <p>
+          Uus Lill on Haapsalu lillepood, kus valmivad professionaalsed lillekimbud,
+          matusepärjad ja leinakimbud. Toome lilled kohale Haapsalus ja üle Läänemaa.
+        </p>
+      </div>
+
+      <div class="seo-box">
+        <h2>Floristjakobson</h2>
+        <p>
+          Kvaliteedi tagab florist Anu Jakobson. See tähendab Haapsalu kliendile kõrge tasemega teenindust.Saad otse suhelda floristiga
+        </p>
+      </div>
+
+      <div class="seo-box">
+        <h2>Leinaseaded</h2>
+     
+       <p>
+  Lillepood Uus Lill on spetsialiseerunud matusepärgade ja leinakimpude valmistamisele. Korralikult tehtud leinaseade nõuab kogemust, head materjalitunnetust ja floristlikku taset.
+</p>
+
+      </div>
+
+    </div>
+</section>
+
+
+
 
 
 
@@ -462,7 +475,7 @@ Suured tänud."
     id="anuCharacterMessage"
     role="status"
   >
-    Toredat sügist... Vaata,  kuidas loodus värvidega rõõmustab meid !
+    Ilusat advendiaega! Märkamise ja hoolimise aeg.
   </div>
 
   <div class="anu-character-stage">
@@ -594,7 +607,29 @@ Suured tänud."
 </script>
 
 
+<script>
+  (function () {
+    const snow = document.querySelector(".advent-snow");
 
+    if (!snow) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    for (let i = 0; i < 25; i++) {
+      const flake = document.createElement("span");
+
+      flake.className = "advent-snowflake";
+      flake.textContent = "❄";
+
+      flake.style.left = Math.random() * 100 + "%";
+      flake.style.fontSize = 7 + Math.random() * 12 + "px";
+      flake.style.animationDuration = 10 + Math.random() * 15 + "s";
+      flake.style.animationDelay = -Math.random() * 25 + "s";
+
+      snow.appendChild(flake);
+    }
+  })();
+</script>
 
  </body>
 

@@ -1514,16 +1514,17 @@ details p {
   position: relative;
   text-align: center;
   padding: 20px 15px;
-  color: #222;
+  color: #d10074;
 }
 
 .uul-advent-hero__content h1 {
   font-size: clamp(1.6rem, 3vw, 2.8rem);
   margin-bottom: 12px;
+  color: #d10074;
 }
 
 .uul-advent-hero__content .handwritten-text {
-  color: #555;
+  color: #d10074;
   font-size: clamp(1.1rem, 2vw, 1.6rem);
 }
 

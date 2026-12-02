@@ -1052,71 +1052,74 @@ details p {
 /* REVIEW SLIDER */
 
 .review-slider-section {
-  padding: 40px 0;
-
-  background-image: url("/images/Haapsalu-lillepood-uuslill1.webp");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  overflow: hidden;
-}
-
-.review-slider-section h2 {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 20px 15px 35px;
+  background: #fff;
+  color: #d10074;
   text-align: center;
-  margin-bottom: 40px;
 }
 
 .review-slider {
+  width: 100%;
   overflow: hidden;
-  padding: 20px 0;
 }
 
 .review-track {
-  display: flex;
-  gap: 20px;
-  width: max-content;
-
-  animation: reviewScroll 35s linear infinite;
-}
-
-.review-slider:hover .review-track {
-  animation-play-state: paused;
+  display: grid;
 }
 
 .review-card {
-  width: 280px;
-  flex-shrink: 0;
-
-  background: #fff;
-  padding: 20px;
-  border-radius: 12px;
-
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 1.2s;
 }
 
-.review-text {
+.review-card:first-child,
+.review-card.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.review-track.is-ready .review-card:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.review-card .review-text {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
   font-style: italic;
-  line-height: 1.6;
-  margin-bottom: 15px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  color: #d10074;
 }
 
-.review-author {
-  font-weight: 600;
+.review-card .review-author {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #d10074;
 }
 
-.review-stars {
-  margin-top: 8px;
-  color: #f5b301;
+.review-card .review-stars {
+  order: -1;
+  color: #d10074;
+  font-size: 1.3rem;
+  letter-spacing: 5px;
+  margin: 0 0 12px;
 }
 
-@keyframes reviewScroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
+@media (prefers-reduced-motion: reduce) {
+  .review-card {
+    transition: none;
   }
 }
 

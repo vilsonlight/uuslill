@@ -47,7 +47,7 @@
             "name": "Kas leinakimbule saab lisada linditeksti?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Jah, leinakimbule saab lisada tekstiga leinalindi. Tavapikkusega linditekst maksab 5 eurot ja pikem tekst 10 eurot."
+              "text": "Jah, leinakimbule saab lisada tekstiga leinalindi. Tavapikkusega linditekst maksab 5 eurot."
             }
           },
           {
@@ -180,13 +180,33 @@
           <h3>Käeleinakimp - KL 1</h3>
 
           <p class="product-desc">Kalla ja krüsanteem.</p>
-
-          <p class="product-price">Väike – 35 € | Suur – 50 €</p>
+          <p class="product-price">35 €</p>
 
           <a
             href="#orderForm"
             class="cta-button"
             onclick="selectProduct('KL1')"
+          >
+            Tellin
+          </a>
+        </div>
+
+        <div class="product-box">
+          <img
+            src="/images/kaeleinakimp-k2.webp"
+            alt="Leinakimp kalladest ja krüsanteemidest Haapsalus"
+            width="1200"
+            height="800"
+          />
+          <h3>Käeleinakimp - KL 2</h3>
+
+          <p class="product-desc">Gerbera, nelk ja krüsanteem.</p>
+          <p class="product-price">50 €</p>
+
+          <a
+            href="#orderForm"
+            class="cta-button"
+            onclick="selectProduct('KL2')"
           >
             Tellin
           </a>
@@ -208,25 +228,14 @@
         <input type="email" id="email" name="email" required />
 
         <label for="model">4. Valitud mudel</label>
-        <select id="model" name="mudel">
-          <option value="KL1">Kl1</option>
+
+        <select id="model" name="mudel" required>
+          <option value="">Valige mudel</option>
+          <option value="KL1">KL1</option>
+          <option value="KL2">KL2</option>
         </select>
 
-        <label>Valige käeleinakimbu hinnaklass</label>
-
-        <div class="price-options">
-          <label>
-            <input type="radio" name="hinnaklass" value="35 €" required />
-            väike-35 €
-          </label>
-
-          <label>
-            <input type="radio" name="hinnaklass" value="50 €" required />
-            suur-50 €
-          </label>
-        </div>
-
-        <label for="text">5. Tekst lindil</label>
+        <label for="text">5. Tekst leinalindil (+5 €)</label>
         <textarea id="text" name="lint" rows="3"></textarea>
 
         <label for="date">6. Soovin järgi tulla</label>
@@ -238,6 +247,21 @@
 
         <label for="notes">Märkused</label>
         <textarea id="notes" name="markused" rows="3"></textarea>
+
+        <div class="order-summary">
+          <h3>Tellimuse kokkuvõte</h3>
+
+          <p id="summaryProduct"></p>
+          <p id="summaryRibbon"></p>
+
+          <p>
+            <strong>Kokku: <span id="summaryTotal"></span></strong>
+          </p>
+        </div>
+
+        <input type="hidden" name="hinnaklass" id="productPrice" />
+        <input type="hidden" name="lindi_hind" id="ribbonPrice" />
+        <input type="hidden" name="loppsumma" id="totalPrice" />
 
         <p>
           <strong>Tasumine:</strong> Tasumine toimub kauba kätte saamisel
@@ -455,14 +479,53 @@
         </script>
 
         <script>
+          function uuendaTellimuseKokkuvotet() {
+            const mudel = document.getElementById("model").value;
+            const lint = document.getElementById("text").value.trim();
+
+            let hind = 0;
+
+            if (mudel === "KL1") {
+              hind = 35;
+            } else if (mudel === "KL2") {
+              hind = 50;
+            }
+            const lindiHind = lint !== "" ? 5 : 0;
+            const loppsumma = hind + lindiHind;
+
+            document.getElementById("summaryProduct").textContent =
+              `Käeleinakimp ${mudel}: ${hind} €`;
+
+            document.getElementById("summaryRibbon").textContent =
+              lindiHind > 0 ? "Leinalint: 5 €" : "";
+
+            document.getElementById("summaryTotal").textContent =
+              `${loppsumma} €`;
+
+            document.getElementById("productPrice").value = `${hind} €`;
+            document.getElementById("ribbonPrice").value = `${lindiHind} €`;
+            document.getElementById("totalPrice").value = `${loppsumma} €`;
+          }
+
           function selectProduct(productName) {
-            const modelSelect = document.getElementById("model");
-            modelSelect.value = productName;
+            document.getElementById("model").value = productName;
+
+            uuendaTellimuseKokkuvotet();
 
             document.getElementById("orderForm").scrollIntoView({
               behavior: "smooth",
             });
           }
+
+          document
+            .getElementById("model")
+            .addEventListener("change", uuendaTellimuseKokkuvotet);
+
+          document
+            .getElementById("text")
+            .addEventListener("input", uuendaTellimuseKokkuvotet);
+
+          uuendaTellimuseKokkuvotet();
         </script>
 
         <!-- Sõnume tellijale -->
@@ -484,6 +547,7 @@
 
             message.style.display = "none"; // reset
 
+            uuendaTellimuseKokkuvotet();
             const formData = new FormData(form);
 
             try {
@@ -503,6 +567,8 @@
                 message.style.display = "block";
 
                 form.reset();
+                formattedDate.value = "";
+                uuendaTellimuseKokkuvotet();
 
                 message.scrollIntoView({ behavior: "smooth" });
               } else {
